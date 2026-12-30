@@ -11,7 +11,7 @@ Estas instruções orientam o trabalho neste repositório. Respeite sempre as in
 - Trabalhe dentro das permissões disponíveis. Não tente contornar o sandbox, controles de segurança ou pedidos de aprovação.
 - Prefira operações que não exijam privilégios administrativos. Não peça elevação para administrador, `root` ou `sudo` quando houver uma alternativa com permissões normais.
 - Antes de ler ou alterar arquivos sensíveis, confira as regras do projeto, incluindo `.gitignore` e arquivos de instrução aplicáveis. Não exponha segredos, credenciais, tokens ou dados privados em respostas, logs ou documentação.
-- Trate arquivos ignorados e diretórios de dependências, build e dados locais com cuidado. Acesse-os somente quando forem necessários para a tarefa e permitidos pelas instruções e ferramentas do ambiente.
+- Trate arquivos ignorados e diretórios de dependências, build e dados locais com cuidado. Acesse-os somente quando forem necessários para a tarefa e permitidos pelas instruções e ferramentas do ambiente. A regra de cuidado com arquivos ignorados não impede a leitura de `graphify-out/` quando ela for necessária para consultar ou analisar o grafo do projeto, mesmo que esteja listada no `.gitignore`; respeite os limites do sandbox e não leia outros arquivos ignorados sem necessidade.
 - Não envie mensagens, publique conteúdo, faça deploy ou execute ações externas sem autorização explícita.
 
 ---
