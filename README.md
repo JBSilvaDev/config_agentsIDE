@@ -9,6 +9,7 @@ Os guias passo a passo estão na pasta [`Codex`](Codex/):
 - [Ponytail](Codex/INSTALAR_PONYTAIL.md)
 - [Graphify](Codex/INSTALAR_GRAPHIFY.md)
 - [Agent Skills](Codex/INSTALAR_AGENT_SKILLS.md)
+- [Document Project](Codex/INSTALAR_DOCUMENT_PROJECT.md)
 
 Abra o guia do plugin que deseja instalar e execute os comandos indicados no PowerShell. Alguns guias definem `CODEX_HOME` para `C:\Users\<USUARIO>\.codex`; substitua `<USUARIO>` pelo nome da sua conta do Windows.
 
@@ -28,10 +29,13 @@ A configuração está no arquivo [`Antigravity/config.zip`](Antigravity/config.
 
 ```text
 .
+├── AGENTS.md
 ├── Antigravity/
+│   ├── GEMINI.md
 │   └── config.zip
 ├── Codex/
 │   ├── INSTALAR_AGENT_SKILLS.md
+│   ├── INSTALAR_DOCUMENT_PROJECT.md
 │   ├── INSTALAR_GRAPHIFY.md
 │   └── INSTALAR_PONYTAIL.md
 └── README.md
@@ -39,14 +43,13 @@ A configuração está no arquivo [`Antigravity/config.zip`](Antigravity/config.
 
 ## Mapa do repositório
 
-O repositório é um pacote de documentação e configuração. Os três guias em `Codex/` descrevem instalações independentes; este README os reúne em um índice. `Antigravity/config.zip` é o pacote de configuração para o Antigravity.
+O repositório reúne instruções e pacotes de configuração. `AGENTS.md` define orientações para agentes no repositório; `Antigravity/GEMINI.md` descreve as orientações do JBot para o Antigravity. Os guias em `Codex/` explicam instalações independentes, e `Antigravity/config.zip` reúne arquivos de configuração para o Antigravity/Gemini CLI. A referência técnica está em [`TECHNICAL_README.md`](TECHNICAL_README.md).
 
 ```text
-README.md
-├── Codex/INSTALAR_PONYTAIL.md       → instalar e usar Ponytail
-├── Codex/INSTALAR_GRAPHIFY.md       → instalar e usar Graphify
-├── Codex/INSTALAR_AGENT_SKILLS.md   → instalar e usar Agent Skills
-└── Antigravity/config.zip           → configuração de plugins e skills
+AGENTS.md             → instruções do agente para este repositório
+README.md             → índice e instalação dos pacotes
+TECHNICAL_README.md   → estrutura e manutenção do repositório
+Antigravity/GEMINI.md → instruções do JBot para Antigravity/Gemini CLI
+Antigravity/config.zip → pacote de configuração para Antigravity/Gemini CLI
+Codex/                → guias independentes de instalação
 ```
-
-O Graphify foi executado neste repositório. Ele detectou quatro documentos e nenhum arquivo de código; a extração semântica automática não foi concluída porque não há um backend de modelo configurado neste ambiente. O modo `--code-only` também não produz um grafo para este repositório, pois não há código-fonte. Portanto, o mapa acima resume as relações diretamente documentadas nos arquivos, sem alegar que foi gerado um `graph.json` completo.
