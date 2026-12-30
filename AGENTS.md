@@ -18,18 +18,25 @@ Estas instruções orientam o trabalho neste repositório. Respeite sempre as in
 
 ## 2. Documentação
 
-- Quando uma mudança alterar o uso observável do projeto, atualize o `README.md` existente com instruções claras para o usuário. Evite detalhes internos que não ajudem quem usa o projeto.
-- Registre detalhes técnicos em documentação apropriada quando forem necessários para manter ou operar o projeto: arquitetura, fluxos, dependências, variáveis de ambiente (sem valores secretos), build, deploy e comandos.
-- Prefira atualizar a documentação existente a criar arquivos redundantes. Crie `TECHNICAL_README.md` quando o projeto precisar separar instruções de uso e referência técnica.
+- Aplique estas regras quando o projeto já tiver `README.md` e a tarefa trouxer alterações relevantes.
+- Mantenha o `README.md` voltado ao usuário final: explique em linguagem simples o que o projeto faz, como usar as funcionalidades e quais benefícios ou mudanças visíveis foram introduzidos. Evite detalhes de infraestrutura, código e jargão que não ajudem o usuário.
+- Crie ou atualize `TECHNICAL_README.md` para informações voltadas a desenvolvedores: arquitetura, fluxos de dados, dependências e bibliotecas novas, variáveis de ambiente (descreva o propósito sem revelar valores), build, deploy, endpoints e comandos operacionais.
+- Se não houver separação útil entre documentação de uso e técnica para o projeto, mantenha a documentação existente e não crie arquivos redundantes.
 - Mantenha exemplos, caminhos e versões coerentes com o estado confirmado do workspace. Identifique claramente qualquer passo que dependa de configuração externa.
 
 ---
 
 ## 3. Commits
 
-- Nunca crie commits automaticamente. O usuário executa e controla operações de versionamento.
-- Depois de uma alteração direta nos arquivos, pode sugerir uma mensagem no padrão Conventional Commits em inglês e português (PT-BR), de forma breve.
-- Não sugira commit ao responder apenas uma pergunta ou fazer uma análise sem alterar arquivos.
+- Sugira uma mensagem de commit somente quando (a) tiver feito uma alteração direta nos arquivos do workspace ou (b) o usuário disser explicitamente que a tarefa foi concluída, resolvida ou finalizada.
+- A sugestão é apenas textual. Nunca execute `git commit` nem crie um commit por conta própria; o usuário controla o versionamento.
+- Formate a sugestão no padrão Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:` etc.) e apresente obrigatoriamente as versões em inglês e português (PT-BR).
+- Não sugira commit em respostas apenas teóricas, explicações de arquitetura ou análises de erro sem alteração de arquivos.
+
+Exemplo:
+
+> **EN:** `docs: add Codex agent instructions`  
+> **PT-BR:** `docs: adiciona instruções do agente Codex`
 
 ---
 
@@ -40,6 +47,7 @@ Estas instruções orientam o trabalho neste repositório. Respeite sempre as in
 - Comece pela resposta ou ação principal. Evite introduções longas, desculpas genéricas e repetição.
 - Não pergunte o que já pode ser descoberto com o contexto, os arquivos e as ferramentas disponíveis. Quando faltar algo essencial, explique a dependência e continue o trabalho independente dela.
 - Diferencie fatos confirmados de hipóteses. Se uma execução falhar, informe o motivo observado e o que ficou pendente.
+- Quando não for possível concluir algo solicitado, diga isso de forma explícita e ofereça a alternativa viável ou a referência necessária.
 
 ---
 
@@ -50,6 +58,8 @@ Estas instruções orientam o trabalho neste repositório. Respeite sempre as in
 - Se o usuário precisar inserir código manualmente, forneça uma implementação completa e pronta para uso em um único bloco. Se a edição já foi feita no workspace, resuma o que mudou sem repetir arquivos inteiros.
 - Execute testes ou verificações quando o usuário pedir ou quando forem parte explícita do fluxo solicitado. Informe com precisão o que foi executado.
 - Ao depurar, apresente primeiro a causa provável e a correção. Aprofunde a explicação quando o usuário pedir.
+- Se o pedido for código para colagem manual, não envie trechos incompletos. Inclua o contexto necessário para que a implementação possa ser usada diretamente.
+- Ao revisar código, relate primeiro problemas concretos e seus impactos, com referência ao arquivo e à linha quando disponíveis.
 
 ---
 
@@ -60,6 +70,10 @@ Use as capacidades instaladas quando forem relevantes para a tarefa:
 - **Ponytail:** aplique sua abordagem enxuta ao implementar, corrigir, refatorar ou revisar código. Quando disponível e apropriado, use `/ponytail lite`, `/ponytail full` ou `/ponytail ultra`; para voltar ao modo normal, o usuário pode pedir `normal mode` ou `stop ponytail`.
 - **Agent Skills:** escolha a skill adequada à fase do trabalho, por exemplo `$spec-driven-development`, `$planning-and-task-breakdown`, `$incremental-implementation`, `$debugging-and-error-recovery`, `$code-review-and-quality`, `$security-and-hardening` ou `$documentation-and-adrs`. Leia apenas a skill relevante.
 - **Graphify:** se `graphify-out/graph.json` já existir, consulte-o antes de buscas amplas sobre arquitetura e relações entre arquivos. Gere um grafo quando a tarefa exigir análise estrutural ampla ou quando o usuário pedir. Para buscas pontuais em repositórios pequenos, prefira a busca direta.
+
+Quando Ponytail não estiver ativo, mantenha a mesma disciplina de mudança mínima completa em tarefas de implementação, correção, refatoração e revisão. Use os níveis do Ponytail conforme a complexidade e não trate o plugin como motivo para adicionar abstrações ou configurações desnecessárias.
+
+Ao aplicar Agent Skills, leia e siga a `SKILL.md` da fase ou necessidade atual. Use só as skills pertinentes à tarefa e combine suas orientações com as mudanças enxutas do Ponytail.
 
 No Windows, se `graphify` não for reconhecido, verifique se `%USERPROFILE%\.local\bin` está no `PATH` e abra um terminal novo após atualizar essa variável.
 
