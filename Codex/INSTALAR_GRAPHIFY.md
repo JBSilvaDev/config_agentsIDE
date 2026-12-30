@@ -47,11 +47,27 @@ Este guia registra a instalação do Graphify CLI e da skill para o Codex neste 
 
    Feche e abra o terminal para aplicar a atualização do PATH.
 
+6. Se `graphify` ainda não for reconhecido, adicione a pasta padrão de executáveis do `uv` (`%USERPROFILE%\.local\bin`) ao PATH do usuário. Execute no PowerShell:
+
+   ```powershell
+   $graphifyBin = Join-Path $env:USERPROFILE '.local\bin'
+   $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+   $pathEntries = @($userPath -split ';' | Where-Object { $_ })
+
+   if (-not ($pathEntries | Where-Object { $_.TrimEnd('\\') -ieq $graphifyBin.TrimEnd('\\') })) {
+       [Environment]::SetEnvironmentVariable('Path', (($pathEntries + $graphifyBin) -join ';'), 'User')
+   }
+
+   $env:Path = "$graphifyBin;$env:Path"
+   ```
+
+   Feche e abra o terminal para que novos processos usem o PATH atualizado. A última linha atualiza também a sessão atual.
+
 ## Resultado desta instalação
 
 - Graphify CLI: `0.9.138`.
-- Executáveis: `graphify` e `graphify-mcp`, em `C:\Users\julianobs\.local\bin`.
-- Skill do Codex: `C:\Users\julianobs\.codex\skills\graphify\SKILL.md`.
+- Executáveis: `graphify` e `graphify-mcp`, em `C:\Users\<User>\.local\bin`.
+- Skill do Codex: `C:\Users\<User>\.codex\skills\graphify\SKILL.md`.
 - O instalador e a CLI foram executados com sucesso. Ainda não foi gerado um grafo do projeto.
 
 ## Como usar no Codex

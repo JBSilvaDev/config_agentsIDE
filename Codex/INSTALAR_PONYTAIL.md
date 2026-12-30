@@ -11,7 +11,7 @@ Este guia registra a instalação feita neste computador usando o terminal Power
 O comando `codex` precisa estar disponível no `PATH`. Neste ambiente, o Codex não encontrou automaticamente a pasta de configuração, então definimos `CODEX_HOME` para a pasta existente do usuário:
 
 ```powershell
-$env:CODEX_HOME = 'C:\Users\julianobs\.codex'
+$env:CODEX_HOME = 'C:\Users\<User>\.codex'
 ```
 
 ## Passo a passo
@@ -21,7 +21,7 @@ $env:CODEX_HOME = 'C:\Users\julianobs\.codex'
 2. Defina a pasta de configuração do Codex:
 
    ```powershell
-   $env:CODEX_HOME = 'C:\Users\julianobs\.codex'
+   $env:CODEX_HOME = 'C:\Users\<User>\.codex'
    ```
 
 3. Adicione o marketplace Ponytail:
@@ -35,6 +35,8 @@ $env:CODEX_HOME = 'C:\Users\julianobs\.codex'
    ```powershell
    codex plugin add ponytail@ponytail
    ```
+
+O Ponytail é carregado pelo Codex como plugin e não instala um comando executável de terminal. Não é necessário adicionar a pasta do plugin ao `PATH`. Se o comando `codex` não for reconhecido no PowerShell, adicione ao `PATH` a pasta onde o executável do Codex foi instalado; esse caminho depende da forma de instalação do Codex.
 
 ## Resultado
 

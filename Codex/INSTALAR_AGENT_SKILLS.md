@@ -10,18 +10,20 @@ Este guia registra a instalação do plugin Agent Skills, de Addy Osmani, no per
 
 No PowerShell, defina o diretório de configuração do Codex e adicione o marketplace:
 
-    $env:CODEX_HOME = 'C:\Users\julianobs\.codex'
+    $env:CODEX_HOME = 'C:\Users\<User>\.codex'
     codex plugin marketplace add addyosmani/agent-skills
 
 Instale o plugin a partir do marketplace:
 
     codex plugin add agent-skills@agent-skills
 
+O Agent Skills é carregado pelo Codex como plugin e não instala um comando executável de terminal. Portanto, não é necessário adicionar a pasta do plugin ao `PATH`. Se o comando `codex` não for reconhecido no PowerShell, adicione ao `PATH` a pasta onde o executável do Codex foi instalado; esse caminho depende da forma de instalação do Codex.
+
 ## Resultado confirmado
 
 - Marketplace: agent-skills
 - Plugin: agent-skills, versão 0.6.22
-- Pasta instalada: C:\Users\julianobs\.codex\plugins\cache\agent-skills\agent-skills\0.6.22
+- Pasta instalada: C:\Users\<User>\.codex\plugins\cache\agent-skills\agent-skills\0.6.22
 - Skills encontradas: 26
 
 ## Uso no Codex
